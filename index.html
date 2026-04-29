@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Algeria GeoGuess 🇩🇿</title>
+<link rel="stylesheet" href="https://unpkg.com/mapillary-js@4.1.2/dist/mapillary.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- MAIN MENU -->
+<div id="menu" class="screen active">
+  <div class="card">
+    <h1>🇩🇿 Algeria GeoGuess</h1>
+    <p class="sub">Explore real street views & guess the location!</p>
+
+    <input id="nickname" type="text" placeholder="Enter your nickname" maxlength="15" />
+
+    <div class="row">
+      <label>Rounds:
+        <select id="rounds">
+          <option>3</option><option>4</option><option selected>5</option>
+          <option>6</option><option>7</option><option>8</option>
+          <option>9</option><option>10</option>
+        </select>
+      </label>
+      <label>Time / round:
+        <select id="timeLimit">
+          <option value="30">30s</option>
+          <option value="60" selected>60s</option>
+          <option value="90">90s</option>
+          <option value="120">120s</option>
+          <option value="0">No limit</option>
+        </select>
+      </label>
+    </div>
+
+    <button class="btn primary" onclick="startSinglePlayer()">🎮 Single Player</button>
+    <button class="btn" onclick="showMultiplayerMenu()">👥 Multiplayer</button>
+  </div>
+</div>
+
+<!-- MULTIPLAYER MENU -->
+<div id="multiMenu" class="screen">
+  <div class="card">
+    <h2>👥 Multiplayer</h2>
+    <button class="btn primary" onclick="createRoom()">🏠 Create Room (Host)</button>
+    <div class="divider">or</div>
+    <input id="joinCode" type="text" placeholder="Enter room code" maxlength="6" />
+    <button class="btn" onclick="joinRoom()">🚪 Join Room</button>
+    <button class="btn ghost" onclick="showMenu()">← Back</button>
+  </div>
+</div>
+
+<!-- LOBBY -->
+<div id="lobby" class="screen">
+  <div class="card">
+    <h2>Room Code: <span id="roomCode" class="code"></span></h2>
+    <p class="sub">Share this code with your friends</p>
+    <h3>Players:</h3>
+    <ul id="playerList"></ul>
+    <div id="hostControls" style="display:none">
+      <button class="btn primary" onclick="startMultiplayerGame()">▶️ Start Game</button>
+    </div>
+    <p id="waitingMsg" style="display:none">Waiting for host to start…</p>
+    <button class="btn ghost" onclick="leaveRoom()">← Leave</button>
+  </div>
+</div>
+
+<!-- GAME -->
+<div id="game" class="screen">
+  <div id="topBar">
+    <div>Round <span id="curRound">1</span>/<span id="totalRounds">5</span></div>
+    <div>Score: <span id="score">0</span></div>
+    <div id="timer">⏱ <span id="timeLeft">--</span></div>
+  </div>
+  <div id="viewer"></div>
+  <div id="mapPanel">
+    <div id="map"></div>
+    <button id="guessBtn" class="btn primary" disabled onclick="submitGuess()">Place pin to guess</button>
+  </div>
+</div>
+
+<!-- ROUND RESULT -->
+<div id="result" class="screen">
+  <div class="card">
+    <h2>Round Result</h2>
+    <p>Distance: <span id="distance">--</span> km</p>
+    <p>Points: <span id="roundPoints">--</span></p>
+    <p>Actual: <span id="actualWilaya">--</span></p>
+    <button class="btn primary" onclick="nextRound()">Next →</button>
+  </div>
+</div>
+
+<!-- FINAL LEADERBOARD -->
+<div id="final" class="screen">
+  <div class="card">
+    <h2>🏆 Final Leaderboard</h2>
+    <ol id="leaderboard"></ol>
+    <button class="btn primary" onclick="backToMenu()">🏠 Back to Menu</button>
+  </div>
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
